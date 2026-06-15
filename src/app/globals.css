@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@theme {
+  /* Colors */
+  --color-cream: #fdfbf7;
+  --color-beige: #f5f0e6;
+  --color-matte-black: #1a1a1a;
+  --color-chocolate: #4a2e1b;
+  --color-gold: #c6a87c;
+  --color-gold-light: #e1cfb4;
+  
+  --color-background: var(--color-cream);
+  --color-foreground: var(--color-matte-black);
+
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "Inter", sans-serif;
+  
+  --animate-fade-in: fade-in 0.5s ease-out forwards;
+  --animate-fade-up: fade-up 0.6s ease-out forwards;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+:root {
+  --background: var(--color-cream);
+  --foreground: var(--color-matte-black);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: var(--color-matte-black);
+    --foreground: var(--color-cream);
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+}
+
+/* Hide scrollbar for clean look */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-beige);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold);
+}
+
+/* Hide scrollbar for category filters but allow scroll */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Luxury Shimmer Skeleton Loading */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--color-beige) 25%,
+    #fcfaf6 50%,
+    var(--color-beige) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite linear;
+}
+
+/* Pulsing ambient gold light */
+@keyframes glow-pulse {
+  0%, 100% {
+    opacity: 0.15;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.25;
+    transform: scale(1.1);
+  }
+}
+
+.ambient-glow {
+  background: radial-gradient(circle, var(--color-gold-light) 0%, rgba(253, 251, 247, 0) 70%);
+  animation: glow-pulse 8s infinite ease-in-out;
+}
+
+/* Soft gold glow for cards and buttons */
+.hover-gold-glow:hover {
+  box-shadow: 0 0 30px rgba(198, 168, 124, 0.2);
+}
+
